@@ -22,7 +22,7 @@ resource "azurerm_linux_virtual_machine" "main" {
   name                = "linux-sandbox"
   resource_group_name = azurerm_resource_group.sandbox.name
   location            = azurerm_resource_group.sandbox.location
-  size                = "Standard_B1s"
+  size                = "Standard_B2s"
 
   admin_username = "azureuser"
 
