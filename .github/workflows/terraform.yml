@@ -1,4 +1,4 @@
-name: Terraform Azure
+name: Deploying VM's
 
 on:
   workflow_dispatch:
