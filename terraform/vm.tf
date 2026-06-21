@@ -1,12 +1,12 @@
 resource "azurerm_public_ip" "main" {
-  name                = "public-ip-sandbox"
+  name                = "${local.config.vm_name}-pip"
   location            = azurerm_resource_group.sandbox.location
   resource_group_name = azurerm_resource_group.sandbox.name
   allocation_method   = "Static"
 }
 
 resource "azurerm_network_interface" "main" {
-  name                = "nic-linux-sandbox"
+  name                = "${local.config.vm_name}-nic"
   location            = azurerm_resource_group.sandbox.location
   resource_group_name = azurerm_resource_group.sandbox.name
 
@@ -19,12 +19,12 @@ resource "azurerm_network_interface" "main" {
 }
 
 resource "azurerm_linux_virtual_machine" "main" {
-  name                = "linux-sandbox"
+  name                = local.config.vm_name
   resource_group_name = azurerm_resource_group.sandbox.name
   location            = azurerm_resource_group.sandbox.location
-  size                = "Standard_B2as_v2"
+  size                = local.config.vm_size
 
-  admin_username = "azureuser"
+  admin_username = local.config.admin_username
 
   disable_password_authentication = false
   admin_password                  = "P@ssw0rd123456!"
