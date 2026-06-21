@@ -2,8 +2,9 @@ name: Deploying VM's
 
 on:
   workflow_dispatch:
+
 jobs:
-  terraform:
+  terraform-plan:
     runs-on: ubuntu-latest
 
     env:
@@ -27,6 +28,29 @@ jobs:
 
       - name: Terraform Plan
         run: terraform -chdir=terraform plan
+
+  terraform-apply:
+    needs: terraform-plan
+    runs-on: ubuntu-latest
+
+    environment:
+      name: production
+
+    env:
+      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      ARM_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
+        run: terraform -chdir=terraform init
 
       - name: Terraform Apply
         run: terraform -chdir=terraform apply -auto-approve
