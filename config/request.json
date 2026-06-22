@@ -1,5 +1,5 @@
 {
-  "resource_group_name": "rg-sandbox-dev",
+  "resource_group_name": "rg-sandbox-test",
   "location": "westeurope",
 
   "vnet_name": "vnet-sandbox",
